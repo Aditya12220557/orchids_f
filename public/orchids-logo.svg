@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 72" fill="none">
+  <!-- Stylized Orchid Flower Emblem -->
+  <g transform="translate(8, 10)">
+    <path d="M26 6C29.5 14 29.5 21 26 27C22.5 21 22.5 14 26 6Z" fill="#63262E"/>
+    <path d="M26 27C19 22 12 20 5 23C11 29 18 30 26 27Z" fill="#63262E" opacity="0.88"/>
+    <path d="M26 27C33 22 40 20 47 23C41 29 34 30 26 27Z" fill="#63262E" opacity="0.88"/>
+    <path d="M26 27C20 32 15 39 14 46C21 43 24 36 26 27Z" fill="#63262E" opacity="0.72"/>
+    <path d="M26 27C32 32 37 39 38 46C31 43 28 36 26 27Z" fill="#63262E" opacity="0.72"/>
+    <circle cx="26" cy="27" r="4.2" fill="#D4A359"/>
+  </g>
+  <!-- Brand Wordmark -->
+  <text x="68" y="34" font-family="Georgia, 'Cormorant Garamond', serif" font-size="25" font-weight="600" letter-spacing="0.04em" fill="#4A1A21">
+    ORCHIDS
+  </text>
+  <text x="70" y="52" font-family="'DM Sans', 'Avenir Next', sans-serif" font-size="10.5" font-weight="600" letter-spacing="0.28em" fill="#8B6F47">
+    RESIDENCY
+  </text>
+</svg>
+
