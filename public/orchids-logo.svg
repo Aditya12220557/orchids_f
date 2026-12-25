@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 72" fill="none">
-  <!-- Stylized Orchid Flower Emblem -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 72" fill="none">
+  <!-- Stylized Home + Orchid Emblem -->
   <g transform="translate(8, 10)">
     <path d="M26 6C29.5 14 29.5 21 26 27C22.5 21 22.5 14 26 6Z" fill="#63262E"/>
     <path d="M26 27C19 22 12 20 5 23C11 29 18 30 26 27Z" fill="#63262E" opacity="0.88"/>
@@ -9,11 +9,10 @@
     <circle cx="26" cy="27" r="4.2" fill="#D4A359"/>
   </g>
   <!-- Brand Wordmark -->
-  <text x="68" y="34" font-family="Georgia, 'Cormorant Garamond', serif" font-size="25" font-weight="600" letter-spacing="0.04em" fill="#4A1A21">
-    ORCHIDS
+  <text x="66" y="34" font-family="Georgia, 'Cormorant Garamond', serif" font-size="23" font-weight="600" letter-spacing="0.04em" fill="#4A1A21">
+    THE TIP TOP
   </text>
-  <text x="70" y="52" font-family="'DM Sans', 'Avenir Next', sans-serif" font-size="10.5" font-weight="600" letter-spacing="0.28em" fill="#8B6F47">
-    RESIDENCY
+  <text x="68" y="52" font-family="'DM Sans', 'Avenir Next', sans-serif" font-size="10.5" font-weight="600" letter-spacing="0.28em" fill="#8B6F47">
+    HOMES
   </text>
 </svg>
-

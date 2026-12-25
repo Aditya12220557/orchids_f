@@ -81,14 +81,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Orchids Residency | A Thoughtful Boutique Stay" },
+      { title: "The Tip Top Homes | Boutique PG & Living Spaces" },
       {
         name: "description",
         content:
-          "Discover a warm, considered stay at Orchids Residency, where thoughtful details make room for a slower pace.",
+          "Discover a warm, considered stay at The Tip Top Homes, featuring Orchids Residency PG in Phagwara.",
       },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Orchids Residency | A Thoughtful Boutique Stay" },
+      { name: "author", content: "The Tip Top Homes" },
+      { property: "og:title", content: "The Tip Top Homes | Boutique PG & Living Spaces" },
       {
         property: "og:description",
         content: "A warm welcome, considered rooms, and space to settle in.",

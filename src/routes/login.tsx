@@ -6,7 +6,7 @@ import { loginAccount, signupUser } from "../lib/api";
 
 export const Route = createFileRoute("/login")({
   head: () => ({
-    meta: [{ title: "Sign In or Sign Up | Orchids Residency" }],
+    meta: [{ title: "Sign In or Sign Up | The Tip Top Homes" }],
   }),
   component: LoginPage,
 });
@@ -63,7 +63,7 @@ function LoginPage() {
           <img
             className="brand-logo mb-4"
             src="/orchids-logo.svg"
-            alt="Orchids Residency"
+            alt="The Tip Top Homes"
             width="180"
             height="46"
           />
@@ -219,7 +219,7 @@ function LoginPage() {
             className="inline-flex items-center gap-1.5 text-xs font-semibold text-muted-foreground hover:text-foreground"
             to="/"
           >
-            <ArrowLeft size={13} /> Back to Orchids Residency
+            <ArrowLeft size={13} /> Back to The Tip Top Homes
           </Link>
         </div>
       </div>

@@ -83,13 +83,13 @@ const ROOM_TYPES = ["All", "1 Seater", "2 Seater", "3 Seater", "4 Seater"] as co
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Orchids Residency | Boutique PG & Living Spaces" },
+      { title: "The Tip Top Homes | Boutique PG & Living Spaces" },
       {
         name: "description",
         content:
-          "Explore Orchids Residency PG properties, compare 1-seater and 2-seater rooms, check live availability, and book your stay.",
+          "Explore The Tip Top Homes PG properties including Orchids Residency, compare rooms, check live availability, and book your stay.",
       },
-      { property: "og:title", content: "Orchids Residency | Boutique PG & Living Spaces" },
+      { property: "og:title", content: "The Tip Top Homes | Boutique PG & Living Spaces" },
       {
         property: "og:description",
         content: "Select a PG, inspect vacant rooms and monthly rates, and send a booking request.",
@@ -226,8 +226,8 @@ function HomePage() {
     <div className="min-h-screen bg-background text-foreground">
       <header className="site-header sticky top-0 z-40 border-b border-border/70 bg-background/95 backdrop-blur-md">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-5 px-5 py-3 sm:px-8 lg:px-12">
-          <a aria-label="Orchids Residency home" className="shrink-0" href="#home" onClick={closeMenu}>
-            <img className="brand-logo" src="/orchids-logo.svg" alt="Orchids Residency" width="210" height="54" />
+          <a aria-label="The Tip Top Homes" className="shrink-0" href="#home" onClick={closeMenu}>
+            <img className="brand-logo" src="/orchids-logo.svg" alt="The Tip Top Homes" width="210" height="54" />
           </a>
 
           <nav aria-label="Main navigation" className="hidden items-center gap-8 md:flex">
@@ -320,8 +320,8 @@ function HomePage() {
               Stay a little closer to extraordinary.
             </h1>
             <p className="mt-6 max-w-xl text-sm leading-7 text-brand-cream/85 sm:text-base">
-              Choose your preferred Orchids Residency PG, inspect live 1-seater and 2-seater room
-              availability, and send your booking request directly to our team.
+              Choose your preferred PG at The Tip Top Homes, inspect live room availability and
+              amenities, and send your booking request directly to our team.
             </p>
             <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
               <a className="button-gold" href="#pgs">
@@ -386,7 +386,7 @@ function HomePage() {
               <Building2 aria-hidden="true" size={15} />
             </span>
             <p className="eyebrow">STEP 1 · CHOOSE YOUR RESIDENCE</p>
-            <h2>Select an Orchids PG</h2>
+            <h2>Select a PG at The Tip Top Homes</h2>
             <p className="section-intro">
               Pick a neighbourhood that fits your routine, then inspect vacant rooms, rates, and
               amenities.
@@ -694,7 +694,7 @@ function HomePage() {
 
           <p className="availability-note flex items-center justify-center gap-2">
             <CheckCircle2 size={14} className="text-emerald-600" />
-            Live room availability synced from Orchids Residency MongoDB database.
+            Live room availability synced from The Tip Top Homes database.
           </p>
         </section>
 
@@ -711,9 +711,9 @@ function HomePage() {
               <div className="story-stamp">
                 <Flower2 aria-hidden="true" size={26} />
                 <span>
-                  THE ORCHIDS
+                  THE TIP TOP
                   <br />
-                  WELCOME
+                  HOMES
                 </span>
               </div>
               <div className="story-caption">A softer place to land</div>
@@ -726,8 +726,8 @@ function HomePage() {
                 A stay should feel like <em>yours.</em>
               </h2>
               <p>
-                Orchids Residency is imagined for the moments in between: the first deep breath after
-                you arrive, a slow breakfast, the comfort of being well looked after.
+                The Tip Top Homes is imagined for the moments in between: the first deep breath after
+                you arrive, a warm welcome, and the comfort of being well looked after.
               </p>
               <p>
                 We bring together a warm sense of welcome and thoughtful details, so you can make the
@@ -795,7 +795,7 @@ function HomePage() {
       <footer className="site-footer">
         <div className="footer-main section-wrap">
           <div className="footer-brand">
-            <img src="/orchids-logo.svg" alt="Orchids Residency" width="210" height="54" loading="lazy" />
+            <img src="/orchids-logo.svg" alt="The Tip Top Homes" width="210" height="54" loading="lazy" />
             <p>A warm welcome, and room to make the stay your own.</p>
           </div>
           <div className="footer-links">
@@ -816,7 +816,7 @@ function HomePage() {
           </a>
         </div>
         <div className="footer-bottom section-wrap">
-          <span>© {new Date().getFullYear()} Orchids Residency</span>
+          <span>© {new Date().getFullYear()} The Tip Top Homes</span>
           <span>Thoughtful stays, warmly remembered.</span>
         </div>
       </footer>

@@ -46,7 +46,7 @@ import {
 
 export const Route = createFileRoute("/admin")({
   head: () => ({
-    meta: [{ title: "Admin Portal | Orchids Residency" }],
+    meta: [{ title: "Admin Portal | The Tip Top Homes" }],
   }),
   component: AdminPage,
 });
@@ -439,7 +439,7 @@ function AdminPage() {
       <div className="flex min-h-screen flex-col items-center justify-center bg-background px-4 py-12">
         <div className="w-full max-w-md rounded-2xl border border-border bg-card p-8 shadow-xl">
           <div className="flex flex-col items-center text-center">
-            <img className="brand-logo mb-4" src="/orchids-logo.svg" alt="Orchids Residency" width="180" height="46" />
+            <img className="brand-logo mb-4" src="/orchids-logo.svg" alt="The Tip Top Homes" width="180" height="46" />
             <span className="eyebrow inline-flex items-center gap-1.5">
               <ShieldCheck size={14} /> ADMIN PORTAL
             </span>
@@ -517,7 +517,7 @@ function AdminPage() {
             </Link>
             <div className="flex items-center gap-2">
               <ShieldCheck className="text-primary" size={18} />
-              <span className="font-serif text-xl font-medium">Orchids Admin</span>
+              <span className="font-serif text-xl font-medium">The Tip Top Homes Admin</span>
             </div>
           </div>
 
