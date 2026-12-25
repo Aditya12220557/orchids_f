@@ -120,8 +120,10 @@ function AdminPage() {
     description: string;
     amenities: string;
     image: string;
+    images: string[];
     status: RoomStatus;
   } | null>(null);
+  const [newRoomPhotoUrl, setNewRoomPhotoUrl] = useState("");
   const [editingPg, setEditingPg] = useState<{
     _id: string;
     name: string;
@@ -329,6 +331,8 @@ function AdminPage() {
     setBanner(null);
     const capacity = Number(editingRoom.roomType.match(/\d+/)?.[0] || 1);
     try {
+      const cleanedImages = editingRoom.images.map((s) => s.trim()).filter(Boolean);
+      const primaryImg = editingRoom.image.trim() || cleanedImages[0] || undefined;
       await updateRoom(token, editingRoom._id, {
         roomNumber: editingRoom.roomNumber,
         title: editingRoom.title,
@@ -341,7 +345,8 @@ function AdminPage() {
           .split(",")
           .map((s) => s.trim())
           .filter(Boolean),
-        image: editingRoom.image.trim() || undefined,
+        image: primaryImg,
+        images: cleanedImages.length > 0 ? cleanedImages : primaryImg ? [primaryImg] : [],
         status: editingRoom.status,
       });
       setEditingRoom(null);
@@ -935,6 +940,9 @@ function AdminPage() {
                                 description: room.description,
                                 amenities: (room.amenities || []).join(", "),
                                 image: room.image || "",
+                                images: Array.from(
+                                  new Set([room.image, ...(room.images || [])].filter(Boolean))
+                                ),
                                 status: room.status,
                               })
                             }
@@ -1531,16 +1539,59 @@ function AdminPage() {
 
               <div>
                 <label className="mb-1 block text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                  Room Image (URL or Upload Photo)
+                  Room Photos ({editingRoom.images.length})
                 </label>
+
+                {editingRoom.images.length > 0 && (
+                  <div className="mb-2.5 grid grid-cols-3 gap-2">
+                    {editingRoom.images.map((imgUrl, idx) => (
+                      <div key={`${imgUrl}-${idx}`} className="group relative h-20 overflow-hidden rounded-xl border border-border">
+                        <img alt={`Room photo ${idx + 1}`} className="size-full object-cover" src={imgUrl} />
+                        <button
+                          aria-label="Remove photo"
+                          className="absolute right-1 top-1 rounded-full bg-black/70 p-1 text-white opacity-90 hover:bg-destructive"
+                          onClick={() => {
+                            const nextImages = editingRoom.images.filter((_, i) => i !== idx);
+                            setEditingRoom({
+                              ...editingRoom,
+                              images: nextImages,
+                              image: nextImages[0] || "",
+                            });
+                          }}
+                          type="button"
+                        >
+                          <X size={11} />
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                )}
+
                 <div className="flex gap-2">
                   <input
                     className="w-full rounded-lg border border-input bg-background px-3 py-2 text-sm"
-                    placeholder="https://..."
-                    value={editingRoom.image}
-                    onChange={(e) => setEditingRoom({ ...editingRoom, image: e.target.value })}
+                    placeholder="Paste image URL and click Add"
+                    value={newRoomPhotoUrl}
+                    onChange={(e) => setNewRoomPhotoUrl(e.target.value)}
                   />
-                  <label className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-lg border border-input bg-muted px-3 py-2 text-xs font-semibold hover:bg-muted/80">
+                  <button
+                    className="shrink-0 rounded-lg border border-border bg-muted px-3 py-2 text-xs font-semibold hover:bg-muted/80"
+                    onClick={() => {
+                      const trimmed = newRoomPhotoUrl.trim();
+                      if (!trimmed) return;
+                      const nextImages = [...editingRoom.images, trimmed];
+                      setEditingRoom({
+                        ...editingRoom,
+                        images: nextImages,
+                        image: editingRoom.image || trimmed,
+                      });
+                      setNewRoomPhotoUrl("");
+                    }}
+                    type="button"
+                  >
+                    Add URL
+                  </button>
+                  <label className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-lg border border-input bg-primary px-3 py-2 text-xs font-semibold text-primary-foreground hover:opacity-90">
                     <Upload size={13} /> Upload
                     <input
                       accept="image/*"
@@ -1550,19 +1601,17 @@ function AdminPage() {
                         const file = e.target.files?.[0];
                         if (file) {
                           const dataUrl = await fileToCompressedDataUrl(file);
-                          setEditingRoom({ ...editingRoom, image: dataUrl });
+                          const nextImages = [...editingRoom.images, dataUrl];
+                          setEditingRoom({
+                            ...editingRoom,
+                            images: nextImages,
+                            image: editingRoom.image || dataUrl,
+                          });
                         }
                       }}
                     />
                   </label>
                 </div>
-                {editingRoom.image && (
-                  <img
-                    alt="Room preview"
-                    className="mt-2 h-28 w-full rounded-xl border border-border object-cover"
-                    src={editingRoom.image}
-                  />
-                )}
               </div>
 
               <div className="flex justify-end gap-2 pt-2">

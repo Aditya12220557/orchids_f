@@ -32,6 +32,7 @@ export interface Room {
   description: string;
   amenities: string[];
   image: string;
+  images?: string[];
   status: RoomStatus;
 }
 
@@ -252,6 +253,7 @@ export async function createRoom(
     description: string;
     amenities: string[];
     image?: string;
+    images?: string[];
     status: RoomStatus;
   }
 ): Promise<Room> {
@@ -277,6 +279,7 @@ export async function updateRoom(
     capacity: number;
     amenities: string[];
     image: string;
+    images: string[];
   }>
 ): Promise<Room> {
   const data = await request<{ room: Room }>(`/api/admin/rooms/${roomId}`, {

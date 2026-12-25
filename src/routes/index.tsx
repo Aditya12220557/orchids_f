@@ -22,6 +22,7 @@ import {
 import { Link, createFileRoute } from "@tanstack/react-router";
 
 import { BookingModal } from "../components/BookingModal";
+import { RoomDetailsModal } from "../components/RoomDetailsModal";
 import { fetchPGDetails, fetchPGs, type PG, type Room, type UserProfile } from "../lib/api";
 import { USER_PROFILE_KEY, USER_TOKEN_KEY } from "./login";
 
@@ -134,6 +135,7 @@ function HomePage() {
   // Filters & Quick Planner
   const [roomTypeFilter, setRoomTypeFilter] = useState<string>("All");
   const [vacantOnly, setVacantOnly] = useState<boolean>(false);
+  const [viewingRoom, setViewingRoom] = useState<Room | null>(null);
   const [bookingRoom, setBookingRoom] = useState<Room | null>(null);
 
   // Hero quick-finder state
@@ -552,8 +554,15 @@ function HomePage() {
             <div className="room-grid">
               {filteredRooms.map((room) => {
                 const isVacant = room.status === "vacant";
+                const photoCount = Array.from(
+                  new Set([room.image, ...(room.images || [])].filter(Boolean))
+                ).length;
                 return (
-                  <article className="room-card flex flex-col justify-between" key={room._id}>
+                  <article
+                    className="room-card flex cursor-pointer flex-col justify-between transition-transform hover:-translate-y-0.5"
+                    key={room._id}
+                    onClick={() => selectedPg && setViewingRoom(room)}
+                  >
                     <div>
                       <div className="room-image-wrap">
                         <img
@@ -572,6 +581,11 @@ function HomePage() {
                         >
                           {isVacant ? "Vacant" : "Occupied"}
                         </span>
+                        {photoCount > 1 && (
+                          <span className="absolute bottom-3 left-3 rounded-full bg-black/65 px-2.5 py-0.5 text-[11px] font-medium text-white backdrop-blur-sm">
+                            {photoCount} photos
+                          </span>
+                        )}
                       </div>
 
                       <div className="room-copy">
@@ -618,7 +632,10 @@ function HomePage() {
                           !isVacant ? "cursor-not-allowed opacity-50" : ""
                         }`}
                         disabled={!isVacant}
-                        onClick={() => selectedPg && setBookingRoom(room)}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          if (selectedPg) setBookingRoom(room);
+                        }}
                         type="button"
                       >
                         {isVacant ? (
@@ -779,6 +796,15 @@ function HomePage() {
           <span>Thoughtful stays, warmly remembered.</span>
         </div>
       </footer>
+
+      {viewingRoom && selectedPg && (
+        <RoomDetailsModal
+          pg={selectedPg}
+          room={viewingRoom}
+          onClose={() => setViewingRoom(null)}
+          onBook={(room) => setBookingRoom(room)}
+        />
+      )}
 
       {bookingRoom && selectedPg && (
         <BookingModal
