@@ -83,7 +83,7 @@ export interface AuthResponse {
   user: UserProfile;
 }
 
-const API_BASE = (import.meta.env.VITE_API_URL as string | undefined)?.replace(/\/$/, "") || "";
+const API_BASE = (import.meta.env["VITE_API_URL"] as string | undefined)?.replace(/\/$/, "") || "";
 
 async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
   const res = await fetch(`${API_BASE}${path}`, {
@@ -133,7 +133,7 @@ export async function fetchPGs(): Promise<PG[]> {
 
 export async function fetchPGDetails(
   pgId: string,
-  filters?: { status?: RoomStatus; roomType?: string }
+  filters?: { status?: RoomStatus; roomType?: string },
 ): Promise<{ pg: PG; rooms: Room[] }> {
   const params = new URLSearchParams();
   if (filters?.status) params.set("status", filters.status);
@@ -189,10 +189,10 @@ export async function createPG(
     description: string;
     genderPreference: GenderPreference;
     amenities: string[];
-    image?: string;
-    contactPhone?: string;
-    contactEmail?: string;
-  }
+    image?: string | undefined;
+    contactPhone?: string | undefined;
+    contactEmail?: string | undefined;
+  },
 ): Promise<PG> {
   const data = await request<{ pg: PG }>("/api/admin/pgs", {
     method: "POST",
@@ -212,10 +212,10 @@ export async function updatePG(
     description: string;
     genderPreference: GenderPreference;
     amenities: string[];
-    image: string;
-    contactPhone: string;
-    contactEmail: string;
-  }>
+    image?: string | undefined;
+    contactPhone?: string | undefined;
+    contactEmail?: string | undefined;
+  }>,
 ): Promise<PG> {
   const data = await request<{ pg: PG }>(`/api/admin/pgs/${pgId}`, {
     method: "PATCH",
@@ -252,10 +252,10 @@ export async function createRoom(
     securityDeposit?: number;
     description: string;
     amenities: string[];
-    image?: string;
-    images?: string[];
+    image?: string | undefined;
+    images?: string[] | undefined;
     status: RoomStatus;
-  }
+  },
 ): Promise<Room> {
   const data = await request<{ room: Room }>("/api/admin/rooms", {
     method: "POST",
@@ -278,9 +278,9 @@ export async function updateRoom(
     roomType: RoomType;
     capacity: number;
     amenities: string[];
-    image: string;
-    images: string[];
-  }>
+    image?: string | undefined;
+    images?: string[] | undefined;
+  }>,
 ): Promise<Room> {
   const data = await request<{ room: Room }>(`/api/admin/rooms/${roomId}`, {
     method: "PATCH",
@@ -307,7 +307,7 @@ export async function fetchAdminBookings(token: string): Promise<BookingRequest[
 export async function updateBookingStatus(
   token: string,
   bookingId: string,
-  payload: { status: BookingStatus; adminNote?: string; markRoomOccupied?: boolean }
+  payload: { status: BookingStatus; adminNote?: string; markRoomOccupied?: boolean },
 ): Promise<BookingRequest> {
   const data = await request<{ booking: BookingRequest }>(`/api/admin/bookings/${bookingId}`, {
     method: "PATCH",
@@ -316,4 +316,3 @@ export async function updateBookingStatus(
   });
   return data.booking;
 }
-

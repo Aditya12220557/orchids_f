@@ -177,8 +177,9 @@ function AdminPage() {
       setPgs(pgList);
       setRooms(roomList);
       setBookings(bookingList);
-      if (pgList.length > 0) {
-        setRoomPgId((prev) => prev || pgList[0]._id);
+      const firstPg = pgList[0];
+      if (firstPg) {
+        setRoomPgId((prev) => prev || firstPg._id);
       }
     } catch (err) {
       const msg = err instanceof Error ? err.message : "Failed to load admin data.";

@@ -151,9 +151,10 @@ function HomePage() {
         const list = await fetchPGs();
         if (!active) return;
         setPgs(list);
-        if (list.length > 0) {
-          setSelectedPgId((prev) => prev || list[0]._id);
-          setPlannerPgId((prev) => prev || list[0]._id);
+        const firstPg = list[0];
+        if (firstPg) {
+          setSelectedPgId((prev) => prev || firstPg._id);
+          setPlannerPgId((prev) => prev || firstPg._id);
         }
       } catch (err) {
         if (!active) return;
