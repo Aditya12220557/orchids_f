@@ -132,6 +132,11 @@ export function RoomDetailsModal({ pg, room, onClose, onBook }: RoomDetailsModal
             </div>
 
             <div className="w-full rounded-xl border border-border bg-muted/40 px-4 py-3 sm:w-auto sm:text-right">
+              {room.originalRate && room.originalRate > room.monthlyRate ? (
+                <p className="text-xs text-muted-foreground line-through">
+                  ₹{room.originalRate.toLocaleString("en-IN")} /month
+                </p>
+              ) : null}
               <p className="flex items-center text-xl font-bold text-primary sm:justify-end">
                 <IndianRupee size={17} />
                 {room.monthlyRate.toLocaleString("en-IN")}

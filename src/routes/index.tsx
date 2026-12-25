@@ -613,13 +613,20 @@ function HomePage() {
                       </div>
 
                       <div className="room-copy">
-                        <div className="flex items-center justify-between gap-2">
+                        <div className="flex items-start justify-between gap-2">
                           <p className="eyebrow room-eyebrow">{room.roomType}</p>
-                          <span className="flex items-center text-sm font-bold text-primary">
-                            <IndianRupee size={14} />
-                            {room.monthlyRate.toLocaleString("en-IN")}
-                            <span className="ml-0.5 text-xs font-normal text-muted-foreground">/mo</span>
-                          </span>
+                          <div className="text-right">
+                            {room.originalRate && room.originalRate > room.monthlyRate ? (
+                              <span className="block text-xs text-muted-foreground line-through">
+                                ₹{room.originalRate.toLocaleString("en-IN")}
+                              </span>
+                            ) : null}
+                            <span className="inline-flex items-center text-sm font-bold text-primary">
+                              <IndianRupee size={14} />
+                              {room.monthlyRate.toLocaleString("en-IN")}
+                              <span className="ml-0.5 text-xs font-normal text-muted-foreground">/mo</span>
+                            </span>
+                          </div>
                         </div>
 
                         <h3>{room.title}</h3>

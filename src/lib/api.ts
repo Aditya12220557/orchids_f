@@ -29,6 +29,7 @@ export interface Room {
   roomType: RoomType;
   capacity: number;
   monthlyRate: number;
+  originalRate?: number;
   securityDeposit: number;
   description: string;
   amenities: string[];
@@ -252,6 +253,7 @@ export async function createRoom(
     roomType: RoomType;
     capacity: number;
     monthlyRate: number;
+    originalRate?: number | undefined;
     securityDeposit?: number;
     description: string;
     amenities: string[];
@@ -274,6 +276,7 @@ export async function updateRoom(
   payload: Partial<{
     status: RoomStatus;
     monthlyRate: number;
+    originalRate?: number | undefined;
     securityDeposit: number;
     roomNumber: string;
     title: string;

@@ -116,6 +116,7 @@ function AdminPage() {
     title: string;
     roomType: RoomType;
     monthlyRate: string;
+    originalRate: string;
     securityDeposit: string;
     description: string;
     amenities: string;
@@ -156,6 +157,7 @@ function AdminPage() {
   const [roomTitle, setRoomTitle] = useState("");
   const [roomType, setRoomType] = useState<RoomType>("2 Seater");
   const [roomRate, setRoomRate] = useState("");
+  const [roomOriginalRate, setRoomOriginalRate] = useState("");
   const [roomDeposit, setRoomDeposit] = useState("");
   const [roomDescription, setRoomDescription] = useState("");
   const [roomAmenities, setRoomAmenities] = useState("Attached Washroom, AC, Study Desk, Wardrobe");
@@ -280,6 +282,7 @@ function AdminPage() {
         roomType,
         capacity,
         monthlyRate: Number(roomRate),
+        originalRate: roomOriginalRate ? Number(roomOriginalRate) : undefined,
         securityDeposit: Number(roomDeposit || 0),
         description: roomDescription,
         amenities: roomAmenities
@@ -292,6 +295,7 @@ function AdminPage() {
       setRoomNumber("");
       setRoomTitle("");
       setRoomRate("");
+      setRoomOriginalRate("");
       setRoomDeposit("");
       setRoomDescription("");
       setRoomImage("");
@@ -344,6 +348,7 @@ function AdminPage() {
         roomType: editingRoom.roomType,
         capacity,
         monthlyRate: Number(editingRoom.monthlyRate),
+        originalRate: Number(editingRoom.originalRate || 0),
         securityDeposit: Number(editingRoom.securityDeposit || 0),
         description: editingRoom.description,
         amenities: editingRoom.amenities
@@ -897,11 +902,18 @@ function AdminPage() {
                               </div>
                             ) : (
                               <>
-                                <span className="inline-flex items-center text-sm font-bold text-foreground">
-                                  <IndianRupee size={13} />
-                                  {room.monthlyRate.toLocaleString("en-IN")}
-                                  <span className="ml-0.5 text-xs font-normal text-muted-foreground">/mo</span>
-                                </span>
+                                <div>
+                                  {room.originalRate && room.originalRate > room.monthlyRate ? (
+                                    <span className="block text-[11px] text-muted-foreground line-through">
+                                      ₹{room.originalRate.toLocaleString("en-IN")}
+                                    </span>
+                                  ) : null}
+                                  <span className="inline-flex items-center text-sm font-bold text-foreground">
+                                    <IndianRupee size={13} />
+                                    {room.monthlyRate.toLocaleString("en-IN")}
+                                    <span className="ml-0.5 text-xs font-normal text-muted-foreground">/mo</span>
+                                  </span>
+                                </div>
                                 <button
                                   className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:underline"
                                   onClick={() => {
@@ -942,6 +954,7 @@ function AdminPage() {
                                 title: room.title,
                                 roomType: room.roomType,
                                 monthlyRate: String(room.monthlyRate),
+                                originalRate: String(room.originalRate || ""),
                                 securityDeposit: String(room.securityDeposit || 0),
                                 description: room.description,
                                 amenities: (room.amenities || []).join(", "),
@@ -1121,15 +1134,28 @@ function AdminPage() {
                 />
               </div>
 
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
                 <div>
                   <label className="mb-1 block text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                    Monthly Rate (₹) *
+                    Actual Price (₹)
                   </label>
                   <input
                     className="w-full rounded-lg border border-input bg-background px-3 py-2 text-sm"
                     min="0"
-                    placeholder="11500"
+                    placeholder="7000"
+                    type="number"
+                    value={roomOriginalRate}
+                    onChange={(e) => setRoomOriginalRate(e.target.value)}
+                  />
+                </div>
+                <div>
+                  <label className="mb-1 block text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                    Discount Price (₹) *
+                  </label>
+                  <input
+                    className="w-full rounded-lg border border-input bg-background px-3 py-2 text-sm"
+                    min="0"
+                    placeholder="6000"
                     required
                     type="number"
                     value={roomRate}
@@ -1138,12 +1164,12 @@ function AdminPage() {
                 </div>
                 <div>
                   <label className="mb-1 block text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                    Security Deposit (₹)
+                    Deposit (₹)
                   </label>
                   <input
                     className="w-full rounded-lg border border-input bg-background px-3 py-2 text-sm"
                     min="0"
-                    placeholder="15000"
+                    placeholder="5000"
                     type="number"
                     value={roomDeposit}
                     onChange={(e) => setRoomDeposit(e.target.value)}
@@ -1489,10 +1515,23 @@ function AdminPage() {
                 />
               </div>
 
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
                 <div>
                   <label className="mb-1 block text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                    Monthly Rate (₹) *
+                    Actual Price (₹)
+                  </label>
+                  <input
+                    className="w-full rounded-lg border border-input bg-background px-3 py-2 text-sm"
+                    min="0"
+                    placeholder="7000"
+                    type="number"
+                    value={editingRoom.originalRate}
+                    onChange={(e) => setEditingRoom({ ...editingRoom, originalRate: e.target.value })}
+                  />
+                </div>
+                <div>
+                  <label className="mb-1 block text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                    Discount Price (₹) *
                   </label>
                   <input
                     className="w-full rounded-lg border border-input bg-background px-3 py-2 text-sm"
@@ -1505,7 +1544,7 @@ function AdminPage() {
                 </div>
                 <div>
                   <label className="mb-1 block text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                    Security Deposit (₹)
+                    Deposit (₹)
                   </label>
                   <input
                     className="w-full rounded-lg border border-input bg-background px-3 py-2 text-sm"

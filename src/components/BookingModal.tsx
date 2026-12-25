@@ -100,6 +100,11 @@ export function BookingModal({ pg, room, initialUser, onClose, onSuccess }: Book
             <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-muted/40 px-4 py-3 text-sm">
               <div>
                 <span className="text-xs uppercase tracking-wider text-muted-foreground">Monthly Rent</span>
+                {room.originalRate && room.originalRate > room.monthlyRate ? (
+                  <p className="text-xs text-muted-foreground line-through">
+                    ₹{room.originalRate.toLocaleString("en-IN")}
+                  </p>
+                ) : null}
                 <p className="font-semibold text-foreground">
                   ₹{room.monthlyRate.toLocaleString("en-IN")} / month
                 </p>
