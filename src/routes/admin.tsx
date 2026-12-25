@@ -32,6 +32,7 @@ import {
   fetchAdminPGs,
   fetchAdminRooms,
   updateBookingStatus,
+  updatePG,
   updateRoom,
   type AdminOverview,
   type BookingRequest,
@@ -81,6 +82,30 @@ function AdminPage() {
   // Modals
   const [showAddRoomModal, setShowAddRoomModal] = useState(false);
   const [showAddPgModal, setShowAddPgModal] = useState(false);
+  const [editingRoom, setEditingRoom] = useState<{
+    _id: string;
+    roomNumber: string;
+    title: string;
+    roomType: RoomType;
+    monthlyRate: string;
+    securityDeposit: string;
+    description: string;
+    amenities: string;
+    image: string;
+    status: RoomStatus;
+  } | null>(null);
+  const [editingPg, setEditingPg] = useState<{
+    _id: string;
+    name: string;
+    location: string;
+    address: string;
+    genderPreference: GenderPreference;
+    description: string;
+    amenities: string;
+    contactPhone: string;
+    contactEmail: string;
+    image: string;
+  } | null>(null);
 
   // Add PG form state
   const [pgName, setPgName] = useState("");
@@ -102,6 +127,7 @@ function AdminPage() {
   const [roomDeposit, setRoomDeposit] = useState("");
   const [roomDescription, setRoomDescription] = useState("");
   const [roomAmenities, setRoomAmenities] = useState("Attached Washroom, AC, Study Desk, Wardrobe");
+  const [roomImage, setRoomImage] = useState("");
   const [roomStatus, setRoomStatus] = useState<RoomStatus>("vacant");
 
   // Rate editing state
@@ -225,6 +251,7 @@ function AdminPage() {
           .split(",")
           .map((s) => s.trim())
           .filter(Boolean),
+        image: roomImage || undefined,
         status: roomStatus,
       });
       setRoomNumber("");
@@ -232,6 +259,7 @@ function AdminPage() {
       setRoomRate("");
       setRoomDeposit("");
       setRoomDescription("");
+      setRoomImage("");
       setShowAddRoomModal(false);
       setBanner({ type: "success", text: `Room ${roomNumber} added.` });
       await loadDashboard(token);
@@ -264,6 +292,62 @@ function AdminPage() {
       await loadDashboard(token);
     } catch (err) {
       setBanner({ type: "error", text: err instanceof Error ? err.message : "Rate update failed." });
+    }
+  }
+
+  async function handleUpdateRoom(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!editingRoom) return;
+    setBanner(null);
+    const capacity = Number(editingRoom.roomType.match(/\d+/)?.[0] || 1);
+    try {
+      await updateRoom(token, editingRoom._id, {
+        roomNumber: editingRoom.roomNumber,
+        title: editingRoom.title,
+        roomType: editingRoom.roomType,
+        capacity,
+        monthlyRate: Number(editingRoom.monthlyRate),
+        securityDeposit: Number(editingRoom.securityDeposit || 0),
+        description: editingRoom.description,
+        amenities: editingRoom.amenities
+          .split(",")
+          .map((s) => s.trim())
+          .filter(Boolean),
+        image: editingRoom.image.trim() || undefined,
+        status: editingRoom.status,
+      });
+      setEditingRoom(null);
+      setBanner({ type: "success", text: `Room ${editingRoom.roomNumber} updated.` });
+      await loadDashboard(token);
+    } catch (err) {
+      setBanner({ type: "error", text: err instanceof Error ? err.message : "Could not update room." });
+    }
+  }
+
+  async function handleUpdatePG(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!editingPg) return;
+    setBanner(null);
+    try {
+      await updatePG(token, editingPg._id, {
+        name: editingPg.name,
+        location: editingPg.location,
+        address: editingPg.address,
+        genderPreference: editingPg.genderPreference,
+        description: editingPg.description,
+        amenities: editingPg.amenities
+          .split(",")
+          .map((s) => s.trim())
+          .filter(Boolean),
+        contactPhone: editingPg.contactPhone,
+        contactEmail: editingPg.contactEmail,
+        image: editingPg.image.trim() || undefined,
+      });
+      setEditingPg(null);
+      setBanner({ type: "success", text: `${editingPg.name} updated.` });
+      await loadDashboard(token);
+    } catch (err) {
+      setBanner({ type: "error", text: err instanceof Error ? err.message : "Could not update PG." });
     }
   }
 
@@ -808,14 +892,37 @@ function AdminPage() {
                         >
                           {isVacant ? "Mark Occupied" : "Mark Vacant"}
                         </button>
-                        <button
-                          aria-label={`Delete room ${room.roomNumber}`}
-                          className="rounded-full p-2 text-muted-foreground transition-colors hover:bg-destructive/10 hover:text-destructive"
-                          onClick={() => handleDeleteRoom(room)}
-                          type="button"
-                        >
-                          <Trash2 size={15} />
-                        </button>
+                        <div className="flex items-center gap-1">
+                          <button
+                            aria-label={`Edit room ${room.roomNumber}`}
+                            className="inline-flex items-center gap-1 rounded-full border border-border px-3 py-1.5 text-xs font-semibold text-foreground transition-colors hover:bg-muted"
+                            onClick={() =>
+                              setEditingRoom({
+                                _id: room._id,
+                                roomNumber: room.roomNumber,
+                                title: room.title,
+                                roomType: room.roomType,
+                                monthlyRate: String(room.monthlyRate),
+                                securityDeposit: String(room.securityDeposit || 0),
+                                description: room.description,
+                                amenities: (room.amenities || []).join(", "),
+                                image: room.image || "",
+                                status: room.status,
+                              })
+                            }
+                            type="button"
+                          >
+                            <Pencil size={12} /> Edit
+                          </button>
+                          <button
+                            aria-label={`Delete room ${room.roomNumber}`}
+                            className="rounded-full p-2 text-muted-foreground transition-colors hover:bg-destructive/10 hover:text-destructive"
+                            onClick={() => handleDeleteRoom(room)}
+                            type="button"
+                          >
+                            <Trash2 size={15} />
+                          </button>
+                        </div>
                       </div>
                     </article>
                   );
@@ -847,14 +954,37 @@ function AdminPage() {
                       </p>
                       <h3 className="mt-1 font-serif text-2xl font-medium">{pg.name}</h3>
                     </div>
-                    <button
-                      aria-label={`Delete ${pg.name}`}
-                      className="rounded-full p-2 text-muted-foreground hover:bg-destructive/10 hover:text-destructive"
-                      onClick={() => handleDeletePG(pg._id, pg.name)}
-                      type="button"
-                    >
-                      <Trash2 size={16} />
-                    </button>
+                    <div className="flex items-center gap-1">
+                      <button
+                        aria-label={`Edit ${pg.name}`}
+                        className="inline-flex items-center gap-1 rounded-full border border-border px-3 py-1.5 text-xs font-semibold text-foreground transition-colors hover:bg-muted"
+                        onClick={() =>
+                          setEditingPg({
+                            _id: pg._id,
+                            name: pg.name,
+                            location: pg.location,
+                            address: pg.address || "",
+                            genderPreference: pg.genderPreference,
+                            description: pg.description,
+                            amenities: (pg.amenities || []).join(", "),
+                            contactPhone: pg.contactPhone || "",
+                            contactEmail: pg.contactEmail || "",
+                            image: pg.image || "",
+                          })
+                        }
+                        type="button"
+                      >
+                        <Pencil size={12} /> Edit PG
+                      </button>
+                      <button
+                        aria-label={`Delete ${pg.name}`}
+                        className="rounded-full p-2 text-muted-foreground hover:bg-destructive/10 hover:text-destructive"
+                        onClick={() => handleDeletePG(pg._id, pg.name)}
+                        type="button"
+                      >
+                        <Trash2 size={16} />
+                      </button>
+                    </div>
                   </div>
                   <p className="mt-2 line-clamp-2 text-sm text-muted-foreground">{pg.description}</p>
                   {pg.amenities?.length > 0 && (
@@ -1018,6 +1148,18 @@ function AdminPage() {
                 </div>
               </div>
 
+              <div>
+                <label className="mb-1 block text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                  Room Image URL (Optional)
+                </label>
+                <input
+                  className="w-full rounded-lg border border-input bg-background px-3 py-2 text-sm"
+                  placeholder="https://..."
+                  value={roomImage}
+                  onChange={(e) => setRoomImage(e.target.value)}
+                />
+              </div>
+
               <div className="flex justify-end gap-2 pt-2">
                 <button
                   className="rounded-full border border-border px-4 py-2 text-xs font-semibold text-muted-foreground hover:bg-muted"
@@ -1166,6 +1308,18 @@ function AdminPage() {
                 />
               </div>
 
+              <div>
+                <label className="mb-1 block text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                  Room Image URL (Optional)
+                </label>
+                <input
+                  className="w-full rounded-lg border border-input bg-background px-3 py-2 text-sm"
+                  placeholder="https://..."
+                  value={roomImage}
+                  onChange={(e) => setRoomImage(e.target.value)}
+                />
+              </div>
+
               <div className="flex justify-end gap-2 pt-2">
                 <button
                   className="rounded-full border border-border px-4 py-2 text-xs font-semibold text-muted-foreground hover:bg-muted"
@@ -1176,6 +1330,315 @@ function AdminPage() {
                 </button>
                 <button className="button-primary" type="submit">
                   Add PG Property
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {/* MODAL: Edit Room */}
+      {editingRoom && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4 backdrop-blur-sm" role="dialog" aria-modal="true">
+          <div className="relative max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-border bg-card p-6 shadow-2xl">
+            <button
+              aria-label="Close"
+              className="absolute right-4 top-4 rounded-full p-2 text-muted-foreground hover:bg-muted"
+              onClick={() => setEditingRoom(null)}
+              type="button"
+            >
+              <X size={17} />
+            </button>
+            <h2 className="font-serif text-2xl font-medium">Edit Room {editingRoom.roomNumber}</h2>
+            <form className="mt-4 space-y-3.5" onSubmit={handleUpdateRoom}>
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="mb-1 block text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                    Room Number *
+                  </label>
+                  <input
+                    className="w-full rounded-lg border border-input bg-background px-3 py-2 text-sm"
+                    required
+                    value={editingRoom.roomNumber}
+                    onChange={(e) => setEditingRoom({ ...editingRoom, roomNumber: e.target.value })}
+                  />
+                </div>
+                <div>
+                  <label className="mb-1 block text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                    Seater Type *
+                  </label>
+                  <select
+                    className="w-full rounded-lg border border-input bg-background px-3 py-2 text-sm"
+                    value={editingRoom.roomType}
+                    onChange={(e) => setEditingRoom({ ...editingRoom, roomType: e.target.value as RoomType })}
+                  >
+                    <option value="1 Seater">1 Seater</option>
+                    <option value="2 Seater">2 Seater</option>
+                    <option value="3 Seater">3 Seater</option>
+                    <option value="4 Seater">4 Seater</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label className="mb-1 block text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                  Room Title *
+                </label>
+                <input
+                  className="w-full rounded-lg border border-input bg-background px-3 py-2 text-sm"
+                  required
+                  value={editingRoom.title}
+                  onChange={(e) => setEditingRoom({ ...editingRoom, title: e.target.value })}
+                />
+              </div>
+
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="mb-1 block text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                    Monthly Rate (₹) *
+                  </label>
+                  <input
+                    className="w-full rounded-lg border border-input bg-background px-3 py-2 text-sm"
+                    min="0"
+                    required
+                    type="number"
+                    value={editingRoom.monthlyRate}
+                    onChange={(e) => setEditingRoom({ ...editingRoom, monthlyRate: e.target.value })}
+                  />
+                </div>
+                <div>
+                  <label className="mb-1 block text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                    Security Deposit (₹)
+                  </label>
+                  <input
+                    className="w-full rounded-lg border border-input bg-background px-3 py-2 text-sm"
+                    min="0"
+                    type="number"
+                    value={editingRoom.securityDeposit}
+                    onChange={(e) => setEditingRoom({ ...editingRoom, securityDeposit: e.target.value })}
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label className="mb-1 block text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                  Description *
+                </label>
+                <textarea
+                  className="w-full rounded-lg border border-input bg-background px-3 py-2 text-sm"
+                  required
+                  rows={2}
+                  value={editingRoom.description}
+                  onChange={(e) => setEditingRoom({ ...editingRoom, description: e.target.value })}
+                />
+              </div>
+
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="mb-1 block text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                    Amenities
+                  </label>
+                  <input
+                    className="w-full rounded-lg border border-input bg-background px-3 py-2 text-sm"
+                    value={editingRoom.amenities}
+                    onChange={(e) => setEditingRoom({ ...editingRoom, amenities: e.target.value })}
+                  />
+                </div>
+                <div>
+                  <label className="mb-1 block text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                    Status
+                  </label>
+                  <select
+                    className="w-full rounded-lg border border-input bg-background px-3 py-2 text-sm"
+                    value={editingRoom.status}
+                    onChange={(e) => setEditingRoom({ ...editingRoom, status: e.target.value as RoomStatus })}
+                  >
+                    <option value="vacant">Vacant</option>
+                    <option value="occupied">Occupied</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label className="mb-1 block text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                  Room Image URL
+                </label>
+                <input
+                  className="w-full rounded-lg border border-input bg-background px-3 py-2 text-sm"
+                  placeholder="https://..."
+                  value={editingRoom.image}
+                  onChange={(e) => setEditingRoom({ ...editingRoom, image: e.target.value })}
+                />
+                {editingRoom.image && (
+                  <img
+                    alt="Room preview"
+                    className="mt-2 h-28 w-full rounded-xl border border-border object-cover"
+                    src={editingRoom.image}
+                  />
+                )}
+              </div>
+
+              <div className="flex justify-end gap-2 pt-2">
+                <button
+                  className="rounded-full border border-border px-4 py-2 text-xs font-semibold text-muted-foreground hover:bg-muted"
+                  onClick={() => setEditingRoom(null)}
+                  type="button"
+                >
+                  Cancel
+                </button>
+                <button className="button-primary" type="submit">
+                  Save Changes
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {/* MODAL: Edit PG */}
+      {editingPg && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4 backdrop-blur-sm" role="dialog" aria-modal="true">
+          <div className="relative max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-border bg-card p-6 shadow-2xl">
+            <button
+              aria-label="Close"
+              className="absolute right-4 top-4 rounded-full p-2 text-muted-foreground hover:bg-muted"
+              onClick={() => setEditingPg(null)}
+              type="button"
+            >
+              <X size={17} />
+            </button>
+            <h2 className="font-serif text-2xl font-medium">Edit PG Property</h2>
+            <form className="mt-4 space-y-3.5" onSubmit={handleUpdatePG}>
+              <div>
+                <label className="mb-1 block text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                  PG Name *
+                </label>
+                <input
+                  className="w-full rounded-lg border border-input bg-background px-3 py-2 text-sm"
+                  required
+                  value={editingPg.name}
+                  onChange={(e) => setEditingPg({ ...editingPg, name: e.target.value })}
+                />
+              </div>
+
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="mb-1 block text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                    Location *
+                  </label>
+                  <input
+                    className="w-full rounded-lg border border-input bg-background px-3 py-2 text-sm"
+                    required
+                    value={editingPg.location}
+                    onChange={(e) => setEditingPg({ ...editingPg, location: e.target.value })}
+                  />
+                </div>
+                <div>
+                  <label className="mb-1 block text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                    Preference
+                  </label>
+                  <select
+                    className="w-full rounded-lg border border-input bg-background px-3 py-2 text-sm"
+                    value={editingPg.genderPreference}
+                    onChange={(e) =>
+                      setEditingPg({ ...editingPg, genderPreference: e.target.value as GenderPreference })
+                    }
+                  >
+                    <option value="Co-ed">Co-ed</option>
+                    <option value="Boys">Boys</option>
+                    <option value="Girls">Girls</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label className="mb-1 block text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                  Full Address
+                </label>
+                <input
+                  className="w-full rounded-lg border border-input bg-background px-3 py-2 text-sm"
+                  value={editingPg.address}
+                  onChange={(e) => setEditingPg({ ...editingPg, address: e.target.value })}
+                />
+              </div>
+
+              <div>
+                <label className="mb-1 block text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                  Description *
+                </label>
+                <textarea
+                  className="w-full rounded-lg border border-input bg-background px-3 py-2 text-sm"
+                  required
+                  rows={2}
+                  value={editingPg.description}
+                  onChange={(e) => setEditingPg({ ...editingPg, description: e.target.value })}
+                />
+              </div>
+
+              <div>
+                <label className="mb-1 block text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                  Amenities (comma-separated)
+                </label>
+                <input
+                  className="w-full rounded-lg border border-input bg-background px-3 py-2 text-sm"
+                  value={editingPg.amenities}
+                  onChange={(e) => setEditingPg({ ...editingPg, amenities: e.target.value })}
+                />
+              </div>
+
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="mb-1 block text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                    Contact Phone
+                  </label>
+                  <input
+                    className="w-full rounded-lg border border-input bg-background px-3 py-2 text-sm"
+                    value={editingPg.contactPhone}
+                    onChange={(e) => setEditingPg({ ...editingPg, contactPhone: e.target.value })}
+                  />
+                </div>
+                <div>
+                  <label className="mb-1 block text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                    Contact Email
+                  </label>
+                  <input
+                    className="w-full rounded-lg border border-input bg-background px-3 py-2 text-sm"
+                    type="email"
+                    value={editingPg.contactEmail}
+                    onChange={(e) => setEditingPg({ ...editingPg, contactEmail: e.target.value })}
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label className="mb-1 block text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                  Cover Image URL
+                </label>
+                <input
+                  className="w-full rounded-lg border border-input bg-background px-3 py-2 text-sm"
+                  placeholder="https://..."
+                  value={editingPg.image}
+                  onChange={(e) => setEditingPg({ ...editingPg, image: e.target.value })}
+                />
+                {editingPg.image && (
+                  <img
+                    alt="PG cover preview"
+                    className="mt-2 h-28 w-full rounded-xl border border-border object-cover"
+                    src={editingPg.image}
+                  />
+                )}
+              </div>
+
+              <div className="flex justify-end gap-2 pt-2">
+                <button
+                  className="rounded-full border border-border px-4 py-2 text-xs font-semibold text-muted-foreground hover:bg-muted"
+                  onClick={() => setEditingPg(null)}
+                  type="button"
+                >
+                  Cancel
+                </button>
+                <button className="button-primary" type="submit">
+                  Save Changes
                 </button>
               </div>
             </form>

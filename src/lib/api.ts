@@ -201,6 +201,29 @@ export async function createPG(
   return data.pg;
 }
 
+export async function updatePG(
+  token: string,
+  pgId: string,
+  payload: Partial<{
+    name: string;
+    location: string;
+    address: string;
+    description: string;
+    genderPreference: GenderPreference;
+    amenities: string[];
+    image: string;
+    contactPhone: string;
+    contactEmail: string;
+  }>
+): Promise<PG> {
+  const data = await request<{ pg: PG }>(`/api/admin/pgs/${pgId}`, {
+    method: "PATCH",
+    headers: adminHeaders(token),
+    body: JSON.stringify(payload),
+  });
+  return data.pg;
+}
+
 export async function deletePG(token: string, pgId: string): Promise<void> {
   await request(`/api/admin/pgs/${pgId}`, {
     method: "DELETE",
@@ -247,10 +270,13 @@ export async function updateRoom(
     status: RoomStatus;
     monthlyRate: number;
     securityDeposit: number;
+    roomNumber: string;
     title: string;
     description: string;
     roomType: RoomType;
     capacity: number;
+    amenities: string[];
+    image: string;
   }>
 ): Promise<Room> {
   const data = await request<{ room: Room }>(`/api/admin/rooms/${roomId}`, {
