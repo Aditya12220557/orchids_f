@@ -4,6 +4,7 @@ import {
   Building2,
   ChevronLeft,
   ChevronRight,
+  ExternalLink,
   IndianRupee,
   MapPin,
   Users,
@@ -182,6 +183,16 @@ export function RoomDetailsModal({ pg, room, onClose, onBook }: RoomDetailsModal
               <p className="mt-2 text-xs text-muted-foreground">
                 <strong className="text-foreground">Address:</strong> {pg.address}
               </p>
+            )}
+            {pg.mapUrl && (
+              <a
+                className="mt-2.5 inline-flex items-center gap-1.5 text-xs font-semibold text-primary hover:underline"
+                href={pg.mapUrl}
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                <ExternalLink size={12} /> Open Location in Google Maps
+              </a>
             )}
           </div>
 

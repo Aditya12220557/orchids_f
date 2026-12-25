@@ -8,6 +8,7 @@ export interface PG {
   name: string;
   location: string;
   address?: string;
+  mapUrl?: string;
   description: string;
   genderPreference: GenderPreference;
   amenities: string[];
@@ -186,6 +187,7 @@ export async function createPG(
     name: string;
     location: string;
     address?: string;
+    mapUrl?: string | undefined;
     description: string;
     genderPreference: GenderPreference;
     amenities: string[];
@@ -209,6 +211,7 @@ export async function updatePG(
     name: string;
     location: string;
     address: string;
+    mapUrl?: string | undefined;
     description: string;
     genderPreference: GenderPreference;
     amenities: string[];

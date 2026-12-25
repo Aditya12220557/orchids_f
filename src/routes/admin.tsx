@@ -129,6 +129,7 @@ function AdminPage() {
     name: string;
     location: string;
     address: string;
+    mapUrl: string;
     genderPreference: GenderPreference;
     description: string;
     amenities: string;
@@ -141,6 +142,7 @@ function AdminPage() {
   const [pgName, setPgName] = useState("");
   const [pgLocation, setPgLocation] = useState("");
   const [pgAddress, setPgAddress] = useState("");
+  const [pgMapUrl, setPgMapUrl] = useState("");
   const [pgGender, setPgGender] = useState<GenderPreference>("Co-ed");
   const [pgDescription, setPgDescription] = useState("");
   const [pgAmenities, setPgAmenities] = useState("WiFi, Meals, Housekeeping, Laundry, Security");
@@ -228,6 +230,7 @@ function AdminPage() {
         name: pgName,
         location: pgLocation,
         address: pgAddress,
+        mapUrl: pgMapUrl.trim() || undefined,
         description: pgDescription,
         genderPreference: pgGender,
         amenities: pgAmenities
@@ -241,6 +244,7 @@ function AdminPage() {
       setPgName("");
       setPgLocation("");
       setPgAddress("");
+      setPgMapUrl("");
       setPgDescription("");
       setPgPhone("");
       setPgEmail("");
@@ -367,6 +371,7 @@ function AdminPage() {
         name: editingPg.name,
         location: editingPg.location,
         address: editingPg.address,
+        mapUrl: editingPg.mapUrl.trim(),
         genderPreference: editingPg.genderPreference,
         description: editingPg.description,
         amenities: editingPg.amenities
@@ -1001,6 +1006,7 @@ function AdminPage() {
                             name: pg.name,
                             location: pg.location,
                             address: pg.address || "",
+                            mapUrl: pg.mapUrl || "",
                             genderPreference: pg.genderPreference,
                             description: pg.description,
                             amenities: (pg.amenities || []).join(", "),
@@ -1293,6 +1299,18 @@ function AdminPage() {
                   placeholder="Street address"
                   value={pgAddress}
                   onChange={(e) => setPgAddress(e.target.value)}
+                />
+              </div>
+
+              <div>
+                <label className="mb-1 block text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                  Google Maps Location Link (Optional)
+                </label>
+                <input
+                  className="w-full rounded-lg border border-input bg-background px-3 py-2 text-sm"
+                  placeholder="https://maps.app.goo.gl/..."
+                  value={pgMapUrl}
+                  onChange={(e) => setPgMapUrl(e.target.value)}
                 />
               </div>
 
@@ -1696,6 +1714,18 @@ function AdminPage() {
                   className="w-full rounded-lg border border-input bg-background px-3 py-2 text-sm"
                   value={editingPg.address}
                   onChange={(e) => setEditingPg({ ...editingPg, address: e.target.value })}
+                />
+              </div>
+
+              <div>
+                <label className="mb-1 block text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                  Google Maps Location Link (Optional)
+                </label>
+                <input
+                  className="w-full rounded-lg border border-input bg-background px-3 py-2 text-sm"
+                  placeholder="https://maps.app.goo.gl/..."
+                  value={editingPg.mapUrl}
+                  onChange={(e) => setEditingPg({ ...editingPg, mapUrl: e.target.value })}
                 />
               </div>
 

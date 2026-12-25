@@ -7,6 +7,7 @@ import {
   Building2,
   CarFront,
   CheckCircle2,
+  ExternalLink,
   Flower2,
   IndianRupee,
   LogOut,
@@ -479,10 +480,22 @@ function HomePage() {
                         </div>
                       )}
 
-                      <div className="mt-5 flex items-center justify-between border-t border-border/60 pt-4">
-                        <span className="text-xs text-muted-foreground">
-                          {pg.totalRooms ?? 0} total rooms
-                        </span>
+                      <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-border/60 pt-4">
+                        <div className="flex items-center gap-3">
+                          <span className="text-xs text-muted-foreground">
+                            {pg.totalRooms ?? 0} total rooms
+                          </span>
+                          {pg.mapUrl && (
+                            <a
+                              className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:underline"
+                              href={pg.mapUrl}
+                              rel="noopener noreferrer"
+                              target="_blank"
+                            >
+                              <ExternalLink size={12} /> Google Maps
+                            </a>
+                          )}
+                        </div>
                         <button
                           className={isSelected ? "button-primary" : "room-select"}
                           onClick={() => selectPg(pg._id)}
@@ -513,6 +526,16 @@ function HomePage() {
                 ? `${selectedPg.address || selectedPg.location} · Compare 1-seater, 2-seater, and shared rooms.`
                 : "Select a PG above to view its rooms, monthly rates, and live vacancy."}
             </p>
+            {selectedPg?.mapUrl && (
+              <a
+                className="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold text-primary hover:underline"
+                href={selectedPg.mapUrl}
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                <ExternalLink size={13} /> View {selectedPg.name} on Google Maps
+              </a>
+            )}
           </div>
 
           {/* Room Filters */}
