@@ -247,10 +247,9 @@
   .hero-scroll { display: none; }
   .stay-planner { bottom: 1rem; }
   .section-wrap { width: min(100% - 2rem, 620px); }
-  .rooms-section, .amenities-section { padding-top: 5rem; padding-bottom: 5rem; }
+  .rooms-section, .amenities-section { padding-top: 4rem; padding-bottom: 4rem; }
   .room-grid { grid-template-columns: 1fr; gap: 1rem; }
-  .room-card { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); align-items: stretch; }
-  .room-image-wrap { min-height: 100%; aspect-ratio: auto; }
+  .room-image-wrap { aspect-ratio: 1.6; }
   .room-copy { padding: 1.1rem; }
   .room-description { min-height: auto; }
   .room-meta { display: grid; gap: 0.45rem; }

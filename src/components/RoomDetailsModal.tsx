@@ -35,12 +35,12 @@ export function RoomDetailsModal({ pg, room, onClose, onBook }: RoomDetailsModal
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/65 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-end justify-center bg-black/65 p-0 backdrop-blur-sm sm:items-center sm:p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="room-details-title"
     >
-      <div className="relative max-h-[92vh] w-full max-w-3xl overflow-y-auto rounded-2xl border border-border bg-card text-card-foreground shadow-2xl">
+      <div className="relative max-h-[94dvh] w-full max-w-3xl overflow-y-auto rounded-t-2xl border border-border bg-card text-card-foreground shadow-2xl sm:rounded-2xl">
         <button
           aria-label="Close room details"
           className="absolute right-4 top-4 z-10 rounded-full bg-background/90 p-2 text-foreground shadow-md backdrop-blur-sm transition-colors hover:bg-background"
@@ -51,7 +51,7 @@ export function RoomDetailsModal({ pg, room, onClose, onBook }: RoomDetailsModal
         </button>
 
         {/* Full Image Gallery */}
-        <div className="relative h-72 w-full overflow-hidden bg-muted sm:h-96">
+        <div className="relative h-56 w-full overflow-hidden bg-muted sm:h-96">
           <img
             alt={`${room.title} photo ${activeIndex + 1}`}
             className="size-full object-cover"
@@ -116,22 +116,22 @@ export function RoomDetailsModal({ pg, room, onClose, onBook }: RoomDetailsModal
         )}
 
         {/* Room & PG Info */}
-        <div className="p-6 sm:p-8">
-          <div className="flex flex-wrap items-start justify-between gap-4">
+        <div className="p-4 sm:p-8">
+          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
             <div>
               <p className="eyebrow">
                 {room.roomType} · {room.capacity} {room.capacity === 1 ? "Bed" : "Beds"}
               </p>
-              <h2 className="mt-1 font-serif text-3xl font-medium" id="room-details-title">
+              <h2 className="mt-1 font-serif text-2xl font-medium sm:text-3xl" id="room-details-title">
                 {room.title}
               </h2>
-              <p className="mt-1 flex items-center gap-1.5 text-sm text-muted-foreground">
+              <p className="mt-1 flex items-center gap-1.5 text-xs text-muted-foreground sm:text-sm">
                 <Building2 size={14} /> {pg.name} · <MapPin size={14} /> {pg.location}
               </p>
             </div>
 
-            <div className="rounded-xl border border-border bg-muted/40 px-4 py-3 text-right">
-              <p className="flex items-center justify-end text-xl font-bold text-primary">
+            <div className="w-full rounded-xl border border-border bg-muted/40 px-4 py-3 sm:w-auto sm:text-right">
+              <p className="flex items-center text-xl font-bold text-primary sm:justify-end">
                 <IndianRupee size={17} />
                 {room.monthlyRate.toLocaleString("en-IN")}
                 <span className="ml-1 text-xs font-normal text-muted-foreground">/month</span>
@@ -216,3 +216,4 @@ export function RoomDetailsModal({ pg, room, onClose, onBook }: RoomDetailsModal
     </div>
   );
 }
+

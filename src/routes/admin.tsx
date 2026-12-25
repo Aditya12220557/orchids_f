@@ -598,8 +598,8 @@ function AdminPage() {
         )}
 
         {/* Navigation Tabs + Primary Action */}
-        <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-border pb-4">
-          <div className="flex flex-wrap gap-2">
+        <div className="mb-6 flex flex-col gap-3 border-b border-border pb-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex gap-2 overflow-x-auto pb-1 sm:pb-0">
             <button
               className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold transition-colors ${
                 activeTab === "requests"
@@ -914,7 +914,7 @@ function AdminPage() {
                       </div>
 
                       {/* Footer Actions */}
-                      <div className="flex items-center justify-between border-t border-border/60 px-4 py-3">
+                      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border/60 px-4 py-3">
                         <button
                           className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
                             isVacant
@@ -1072,7 +1072,7 @@ function AdminPage() {
                 </select>
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <div>
                   <label className="mb-1 block text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                     Room Number *
@@ -1115,7 +1115,7 @@ function AdminPage() {
                 />
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <div>
                   <label className="mb-1 block text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                     Monthly Rate (₹) *
@@ -1159,7 +1159,7 @@ function AdminPage() {
                 />
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <div>
                   <label className="mb-1 block text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                     Amenities
@@ -1255,7 +1255,7 @@ function AdminPage() {
                 />
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <div>
                   <label className="mb-1 block text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                     Location *
@@ -1321,7 +1321,7 @@ function AdminPage() {
                 />
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <div>
                   <label className="mb-1 block text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                     Contact Phone
@@ -1430,7 +1430,7 @@ function AdminPage() {
             </button>
             <h2 className="font-serif text-2xl font-medium">Edit Room {editingRoom.roomNumber}</h2>
             <form className="mt-4 space-y-3.5" onSubmit={handleUpdateRoom}>
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <div>
                   <label className="mb-1 block text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                     Room Number *
@@ -1471,7 +1471,7 @@ function AdminPage() {
                 />
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <div>
                   <label className="mb-1 block text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                     Monthly Rate (₹) *
@@ -1512,7 +1512,7 @@ function AdminPage() {
                 />
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <div>
                   <label className="mb-1 block text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                     Amenities
@@ -1658,7 +1658,7 @@ function AdminPage() {
                 />
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <div>
                   <label className="mb-1 block text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                     Location *
@@ -1723,7 +1723,7 @@ function AdminPage() {
                 />
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <div>
                   <label className="mb-1 block text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                     Contact Phone
