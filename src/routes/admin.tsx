@@ -17,6 +17,7 @@ import {
   Plus,
   ShieldCheck,
   Trash2,
+  Upload,
   X,
 } from "lucide-react";
 import { Link, createFileRoute } from "@tanstack/react-router";
@@ -51,6 +52,33 @@ export const Route = createFileRoute("/admin")({
 });
 
 const TOKEN_STORAGE_KEY = "orchids_admin_token";
+
+async function fileToCompressedDataUrl(file: File): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error("Could not read image file."));
+    reader.onload = () => {
+      const img = new Image();
+      img.onerror = () => reject(new Error("Invalid image file."));
+      img.onload = () => {
+        const maxWidth = 960;
+        const scale = img.width > maxWidth ? maxWidth / img.width : 1;
+        const canvas = document.createElement("canvas");
+        canvas.width = Math.round(img.width * scale);
+        canvas.height = Math.round(img.height * scale);
+        const ctx = canvas.getContext("2d");
+        if (!ctx) {
+          resolve(String(reader.result));
+          return;
+        }
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        resolve(canvas.toDataURL("image/jpeg", 0.82));
+      };
+      img.src = String(reader.result);
+    };
+    reader.readAsDataURL(file);
+  });
+}
 
 type AdminTab = "requests" | "rooms" | "pgs";
 
@@ -912,7 +940,7 @@ function AdminPage() {
                             }
                             type="button"
                           >
-                            <Pencil size={12} /> Edit
+                            <Pencil size={12} /> Edit Room & Photo
                           </button>
                           <button
                             aria-label={`Delete room ${room.roomNumber}`}
@@ -1150,14 +1178,28 @@ function AdminPage() {
 
               <div>
                 <label className="mb-1 block text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                  Room Image URL (Optional)
+                  Room Image (URL or Upload Photo)
                 </label>
-                <input
-                  className="w-full rounded-lg border border-input bg-background px-3 py-2 text-sm"
-                  placeholder="https://..."
-                  value={roomImage}
-                  onChange={(e) => setRoomImage(e.target.value)}
-                />
+                <div className="flex gap-2">
+                  <input
+                    className="w-full rounded-lg border border-input bg-background px-3 py-2 text-sm"
+                    placeholder="https://..."
+                    value={roomImage}
+                    onChange={(e) => setRoomImage(e.target.value)}
+                  />
+                  <label className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-lg border border-input bg-muted px-3 py-2 text-xs font-semibold hover:bg-muted/80">
+                    <Upload size={13} /> Upload
+                    <input
+                      accept="image/*"
+                      className="hidden"
+                      type="file"
+                      onChange={async (e) => {
+                        const file = e.target.files?.[0];
+                        if (file) setRoomImage(await fileToCompressedDataUrl(file));
+                      }}
+                    />
+                  </label>
+                </div>
               </div>
 
               <div className="flex justify-end gap-2 pt-2">
@@ -1298,26 +1340,54 @@ function AdminPage() {
 
               <div>
                 <label className="mb-1 block text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                  Cover Image URL (Optional)
+                  Cover Image (URL or Upload Photo)
                 </label>
-                <input
-                  className="w-full rounded-lg border border-input bg-background px-3 py-2 text-sm"
-                  placeholder="https://..."
-                  value={pgImage}
-                  onChange={(e) => setPgImage(e.target.value)}
-                />
+                <div className="flex gap-2">
+                  <input
+                    className="w-full rounded-lg border border-input bg-background px-3 py-2 text-sm"
+                    placeholder="https://..."
+                    value={pgImage}
+                    onChange={(e) => setPgImage(e.target.value)}
+                  />
+                  <label className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-lg border border-input bg-muted px-3 py-2 text-xs font-semibold hover:bg-muted/80">
+                    <Upload size={13} /> Upload
+                    <input
+                      accept="image/*"
+                      className="hidden"
+                      type="file"
+                      onChange={async (e) => {
+                        const file = e.target.files?.[0];
+                        if (file) setPgImage(await fileToCompressedDataUrl(file));
+                      }}
+                    />
+                  </label>
+                </div>
               </div>
 
               <div>
                 <label className="mb-1 block text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                  Room Image URL (Optional)
+                  Room Image (URL or Upload Photo)
                 </label>
-                <input
-                  className="w-full rounded-lg border border-input bg-background px-3 py-2 text-sm"
-                  placeholder="https://..."
-                  value={roomImage}
-                  onChange={(e) => setRoomImage(e.target.value)}
-                />
+                <div className="flex gap-2">
+                  <input
+                    className="w-full rounded-lg border border-input bg-background px-3 py-2 text-sm"
+                    placeholder="https://..."
+                    value={roomImage}
+                    onChange={(e) => setRoomImage(e.target.value)}
+                  />
+                  <label className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-lg border border-input bg-muted px-3 py-2 text-xs font-semibold hover:bg-muted/80">
+                    <Upload size={13} /> Upload
+                    <input
+                      accept="image/*"
+                      className="hidden"
+                      type="file"
+                      onChange={async (e) => {
+                        const file = e.target.files?.[0];
+                        if (file) setRoomImage(await fileToCompressedDataUrl(file));
+                      }}
+                    />
+                  </label>
+                </div>
               </div>
 
               <div className="flex justify-end gap-2 pt-2">
@@ -1461,14 +1531,31 @@ function AdminPage() {
 
               <div>
                 <label className="mb-1 block text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                  Room Image URL
+                  Room Image (URL or Upload Photo)
                 </label>
-                <input
-                  className="w-full rounded-lg border border-input bg-background px-3 py-2 text-sm"
-                  placeholder="https://..."
-                  value={editingRoom.image}
-                  onChange={(e) => setEditingRoom({ ...editingRoom, image: e.target.value })}
-                />
+                <div className="flex gap-2">
+                  <input
+                    className="w-full rounded-lg border border-input bg-background px-3 py-2 text-sm"
+                    placeholder="https://..."
+                    value={editingRoom.image}
+                    onChange={(e) => setEditingRoom({ ...editingRoom, image: e.target.value })}
+                  />
+                  <label className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-lg border border-input bg-muted px-3 py-2 text-xs font-semibold hover:bg-muted/80">
+                    <Upload size={13} /> Upload
+                    <input
+                      accept="image/*"
+                      className="hidden"
+                      type="file"
+                      onChange={async (e) => {
+                        const file = e.target.files?.[0];
+                        if (file) {
+                          const dataUrl = await fileToCompressedDataUrl(file);
+                          setEditingRoom({ ...editingRoom, image: dataUrl });
+                        }
+                      }}
+                    />
+                  </label>
+                </div>
                 {editingRoom.image && (
                   <img
                     alt="Room preview"
@@ -1612,14 +1699,31 @@ function AdminPage() {
 
               <div>
                 <label className="mb-1 block text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                  Cover Image URL
+                  Cover Image (URL or Upload Photo)
                 </label>
-                <input
-                  className="w-full rounded-lg border border-input bg-background px-3 py-2 text-sm"
-                  placeholder="https://..."
-                  value={editingPg.image}
-                  onChange={(e) => setEditingPg({ ...editingPg, image: e.target.value })}
-                />
+                <div className="flex gap-2">
+                  <input
+                    className="w-full rounded-lg border border-input bg-background px-3 py-2 text-sm"
+                    placeholder="https://..."
+                    value={editingPg.image}
+                    onChange={(e) => setEditingPg({ ...editingPg, image: e.target.value })}
+                  />
+                  <label className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-lg border border-input bg-muted px-3 py-2 text-xs font-semibold hover:bg-muted/80">
+                    <Upload size={13} /> Upload
+                    <input
+                      accept="image/*"
+                      className="hidden"
+                      type="file"
+                      onChange={async (e) => {
+                        const file = e.target.files?.[0];
+                        if (file) {
+                          const dataUrl = await fileToCompressedDataUrl(file);
+                          setEditingPg({ ...editingPg, image: dataUrl });
+                        }
+                      }}
+                    />
+                  </label>
+                </div>
                 {editingPg.image && (
                   <img
                     alt="PG cover preview"
